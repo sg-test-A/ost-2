@@ -1,2 +1,9 @@
 engine:
   name: tofu
+dirs:
+  tf:
+    workspaces:
+      dev-aps1:
+        tags: [dev]
+      prod-use1:
+        tags: [prod]
