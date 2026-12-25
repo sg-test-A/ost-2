@@ -1,10 +1,6 @@
 access_control:
   enabled: true
-  policies:
-  - plan:
-    - '*'
-    tag_query: ''
+  files:
+    other_files/README.md: []
 engine:
   name: tofu
-when_modified:
-  autoplan: false
