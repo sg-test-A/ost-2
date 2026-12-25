@@ -1,2 +1,40 @@
 engine:
   name: tofu
+# tf4, tf5 and tf6 must fail their plan, which the [exit 1] step does.  The [init] and [plan] steps
+# after it never execute, but they must be in each list: a [plan] list with no [plan] step makes the
+# whole repo config invalid, and then the test gets a config error instead of the tf1 plan it waits
+# for.
+workflows:
+- environment: tf1
+  tag_query: dir:tf1
+- environment: tf2
+  tag_query: dir:tf2
+- environment: tf3
+  tag_query: dir:tf3
+- environment: tf4
+  tag_query: dir:tf4
+  plan:
+    - type: run
+      cmd: ['sleep', '30']
+    - type: run
+      cmd: ['exit', '1']
+    - type: init
+    - type: plan
+- environment: tf5
+  tag_query: dir:tf5
+  plan:
+    - type: run
+      cmd: ['sleep', '30']
+    - type: run
+      cmd: ['exit', '1']
+    - type: init
+    - type: plan
+- environment: tf6
+  tag_query: dir:tf6
+  plan:
+    - type: run
+      cmd: ['sleep', '30']
+    - type: run
+      cmd: ['exit', '1']
+    - type: init
+    - type: plan
