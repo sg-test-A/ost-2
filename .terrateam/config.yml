@@ -1,6 +1,8 @@
 access_control:
   enabled: true
-  files:
-    other_files/README.md: []
+  policies:
+  - apply:
+    - role:read
+    tag_query: ''
 engine:
   name: tofu
