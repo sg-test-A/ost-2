@@ -1,13 +1,2 @@
-apply_requirements:
-  checks:
-    - tag_query: ''
-      apply_after_merge:
-        enabled: true
 engine:
   name: tofu
-stacks:
-  names:
-    app:
-      tag_query: 'dir:app'
-      rules:
-        auto_apply: true
