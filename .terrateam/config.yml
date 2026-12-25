@@ -1,8 +1,5 @@
-access_control:
-  enabled: true
-  policies:
-  - apply:
-    - role:read
-    tag_query: ''
+drift:
+  enabled: false
+  schedule: hourly
 engine:
   name: tofu
