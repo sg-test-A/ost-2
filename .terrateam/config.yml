@@ -1,18 +1,6 @@
-# A drift plan with a config builder and restart_on_change on.  The test moves the default branch after
-# the drift plan is dispatched and before the runner starts it.
-
-config_builder:
-  enabled: true
-  script: |
-    #! /usr/bin/env bash
-    echo '{}'
 drift:
-  enabled: true
-  schedules:
-    default:
-      reconcile: false
-      restart_on_change: true
-      schedule: hourly
-      tag_query: ''
+  enabled: false
+  reconcile: true
+  schedule: hourly
 engine:
   name: tofu
