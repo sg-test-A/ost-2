@@ -1,5 +1,3 @@
-# apply_requirements.create_completed_apply_check_on_noop is true by default. This test
-# uses that default.
 engine:
   name: tofu
 indexer:
