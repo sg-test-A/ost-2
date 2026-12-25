@@ -5,3 +5,9 @@ apply_requirements:
         enabled: true
 engine:
   name: tofu
+stacks:
+  names:
+    app:
+      tag_query: 'dir:app'
+      rules:
+        auto_apply: true
